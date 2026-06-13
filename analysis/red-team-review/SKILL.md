@@ -141,6 +141,13 @@ The delivery is to a named decision maker, not a committee. The decision maker's
 - `templates/es/review-report.md`: reporte de red team como se entrega.
 - `templates/es/failure-mode-checklist.md`: checklist sistemático usado durante la revisión.
 
+## Related skills
+
+- `post-mortem`: use it instead when the failure already happened and you need a retro.
+- `ux-audit`: use it when the target is a live user flow needing a research critique.
+- `migration-spec`: pairs with this to stress-test a cutover and rollback plan before execution.
+- `security-questionnaire`: pairs with this to pressure-test a security posture before an external review.
+
 ## Anti-patterns
 
 This skill must never produce:

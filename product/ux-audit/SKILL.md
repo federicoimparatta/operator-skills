@@ -157,6 +157,13 @@ Before declaring the audit done, name one assumption the team held that the audi
 - `templates/es/audit-report.md`: reporte completo de auditoría.
 - `templates/es/ticket-from-finding.md`: ticket derivado de un hallazgo.
 
+## Related skills
+
+- `ticket-triage`: run it after the audit to decide which findings get fixed now versus later.
+- `analytics-instrumentation`: use it when the flow needs measuring, not heuristic review.
+- `prd-authoring`: move to it when a finding turns into a redesign that needs a spec.
+- `red-team-review`: use it instead when the target is a plan or system, not a live user flow.
+
 ## Anti-patterns
 
 This skill must never produce:

@@ -150,6 +150,12 @@ File this next to the dashboard or the metric catalog, not in a personal doc.
 - `templates/es/reconciliation-report.md`: reporte completo de reconciliación con causa raíz y fix.
 - `templates/es/definition-diff.md`: diff de definición de métrica para el catálogo.
 
+## Related skills
+
+- `analytics-instrumentation`: use it when defining a metric from scratch, not reconciling two that disagree.
+- `dashboard-spec`: use it when the metric needs a view spec, not a variance investigation.
+- `post-mortem`: use it when the disagreement turns out to be an incident, not a definition gap.
+
 ## Anti-patterns
 
 This skill must never produce:
