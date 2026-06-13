@@ -89,6 +89,8 @@ Apply a product-focused heuristic set. The default set:
 
 Each finding is tagged with one primary heuristic. A second tag is allowed.
 
+See `references/heuristics.md` for the full set.
+
 ### Step 4. Rank by severity and surface area
 
 Two axes. Every finding carries both.

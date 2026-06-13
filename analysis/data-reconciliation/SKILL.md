@@ -121,6 +121,8 @@ Common categories:
 - **Schema mismatch.** Same field name, different meaning.
 - **Broken upstream.** The disagreement is a symptom of an actual bug, not a definition issue.
 
+See `references/root-cause-tree.md` for the full set.
+
 ### Step 8. Decide the fix
 
 Four fixes, named explicitly:

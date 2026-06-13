@@ -87,6 +87,8 @@ A red team is more useful when it is exhaustive than when it is creative. Walk e
 
 This is not a threat model in the formal security sense. It is a failure-mode walk.
 
+See `references/failure-modes.md` for the full set.
+
 ### Step 4. Rate each finding on two axes
 
 Every finding carries:
