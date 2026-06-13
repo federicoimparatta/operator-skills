@@ -1,0 +1,2 @@
+{"prompt": "Plan the next two-week sprint for a team of four engineers. One is on call, one takes three days leave. The outcome we need: ship the password-reset flow. There is uncertainty about the email provider's rate limits."}
+{"prompt": "Planifica el proximo sprint de dos semanas para un equipo de cinco. Hay dos personas con medio tiempo por entrevistas. El resultado que buscamos: dejar lista la migracion del modulo de reportes. La incertidumbre esta en el volumen de datos historicos."}

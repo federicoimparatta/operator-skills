@@ -1,0 +1,2 @@
+{"prompt": "Do a competitive teardown of a competitor's onboarding flow versus ours. Focus on the signup-to-first-value path: they use a guided checklist and a sample dataset; we drop users into an empty dashboard."}
+{"prompt": "Hace un teardown competitivo del flujo de exportacion de datos de un competidor frente al nuestro: ellos permiten exportar a CSV, Google Sheets y via API con scheduling; nosotros solo CSV manual."}

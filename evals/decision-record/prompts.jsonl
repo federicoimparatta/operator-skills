@@ -1,0 +1,2 @@
+{"prompt": "Write a decision record. We are choosing a job queue. We picked Postgres-backed queues over Redis/SQS because the team already runs Postgres, volume is low, and we want fewer moving parts. We accept that very high throughput would force a rethink."}
+{"prompt": "Escribi un decision record: decidimos construir el feature de notificaciones in-house en vez de usar un proveedor, porque necesitamos control sobre la latencia y los datos no pueden salir de nuestra infra. Aceptamos el costo de mantenimiento."}

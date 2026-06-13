@@ -1,0 +1,2 @@
+{"prompt": "Write an incident update. Checkout has been failing for about 30% of users since 14:05 UTC; we identified a bad deploy and are rolling back; no data loss; next update in 30 minutes."}
+{"prompt": "Escribi el comunicado de resolucion: el incidente de login afecto a usuarios de la region EU entre las 09:10 y las 10:25 UTC, ya esta confirmado resuelto tras revertir un cambio de configuracion, y el post-mortem sale en 48 horas."}
