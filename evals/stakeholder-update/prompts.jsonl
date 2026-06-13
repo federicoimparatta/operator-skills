@@ -1,0 +1,2 @@
+{"prompt": "Write a delivery status update to the client. We shipped the reporting module and the SSO integration; the data import is at risk because their team has not delivered the sample files; next milestone is UAT on the 28th. We need the sample files by the 18th."}
+{"prompt": "Escribi una nota de escalamiento al sponsor: la fecha de go-live del 30 se va a correr una semana porque el ambiente de produccion del cliente no esta listo; lo que necesitamos es acceso al entorno antes del 22."}

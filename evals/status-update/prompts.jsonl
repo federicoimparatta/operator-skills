@@ -1,0 +1,2 @@
+{"prompt": "Write this week's product status update. We shipped the new onboarding flow; activation rose from 41% to 47%; the billing migration is blocked on a vendor API key (owner: Dana); next week we focus on retention."}
+{"prompt": "Arma el update de cierre de ciclo: lanzamos el rediseno del dashboard, el NPS subio de 32 a 38, quedo pendiente la integracion con Slack por falta de scopes (owner: Maru), y el proximo ciclo arrancamos con performance."}
