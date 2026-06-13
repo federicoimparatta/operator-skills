@@ -109,8 +109,9 @@ Este repo es la fuente de verdad. La variante Codex ([`operator-skills-codex`](h
 - `node scripts/lint.mjs` valida cada skill: frontmatter, secciones requeridas, paridad de templates EN/ES, voice rules, y que los links de `Related skills` resuelvan.
 - `node scripts/build-codex.mjs` escribe el layout plano de Codex en `dist/codex/`. Agregá `--check --codex-repo=<path>` para fallar ante drift contra un checkout del repo Codex.
 - `node scripts/eval.mjs` corre el LLM judge sobre `evals/<skill>/prompts.jsonl` usando tu sesión del CLI `claude` (sin API key). Poné `EVAL_CLI=codex` para usar Codex; se saltea limpio si ninguno de los dos CLI está en el PATH.
+- `scripts/push-codex.sh ["mensaje"]` publica la variante Codex en un solo paso: lint, genera, clona el repo Codex, sincroniza, verifica drift cero, commitea y pushea. Usá `DRY_RUN=1` para previsualizar sin pushear.
 
-Para publicar la variante Codex: corré el build, revisá `dist/codex/`, y copialo sobre un checkout del repo Codex. No edites el repo Codex a mano.
+Para publicar la variante Codex, corré `scripts/push-codex.sh`. No edites el repo Codex a mano.
 
 ## Contribuir
 
