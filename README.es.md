@@ -29,6 +29,9 @@ Ver [`PHILOSOPHY.es.md`](PHILOSOPHY.es.md) para los diez conceptos centrales que
 - **[analytics-instrumentation](product/analytics-instrumentation)**. Taxonomía de eventos, convenciones de naming, definiciones de funnel, e instrumentación desde cero.
 - **[ux-audit](product/ux-audit)**. Método de auditoría heurística que produce tickets accionables ranqueados por severidad y superficie.
 - **[roadmap-from-data](product/roadmap-from-data)**. Convertir dashboards y comportamiento de usuario en una secuencia priorizada. Evitar el teatro del backlog.
+- **[okr-drafting](product/okr-drafting)**. Objetivos como resultados, key results como evidencia. Nombrar la apuesta, fijar criterios de muerte, rechazar listas de tareas.
+- **[interview-synthesis](product/interview-synthesis)**. Convertir notas de entrevistas en patrones y jobs. Separar comportamiento de preferencia, matar la hipótesis que más te gustaba.
+- **[competitive-teardown](product/competitive-teardown)**. Estudiar lo que un competidor entregó, no lo que dice. Matriz de features, a qué apostaron, el hueco que podés tomar.
 
 ### delivery
 
@@ -45,6 +48,7 @@ Ver [`PHILOSOPHY.es.md`](PHILOSOPHY.es.md) para los diez conceptos centrales que
 - **[candidate-evaluation](analysis/candidate-evaluation)**. Evaluar un candidato contra una rúbrica de juicio, entrega, profundidad, ownership, soltura frente al error, comunicación.
 - **[vendor-evaluation](analysis/vendor-evaluation)**. Evaluar un proveedor por riesgo de entrega, precio justo, fit de stack, términos comerciales, referencias, costo de switching.
 - **[post-mortem](analysis/post-mortem)**. Método retrospectivo para trabajo entregado, trabajo fallido, o incidentes. Línea de tiempo, factores contribuyentes, action items, sin culpables.
+- **[decision-record](analysis/decision-record)**. ADR liviano para decisiones de producto y de ops. Opciones, la apuesta, consecuencias aceptadas, trigger para revisar.
 
 ### ops
 
@@ -52,6 +56,14 @@ Ver [`PHILOSOPHY.es.md`](PHILOSOPHY.es.md) para los diez conceptos centrales que
 - **[ticket-triage](ops/ticket-triage)**. Triage en Linear y Jira. Categorización, secuenciado, y cuándo rechazar.
 - **[documentation-extraction](ops/documentation-extraction)**. Convertir tickets cerrados, threads y conversaciones en documentación funcional.
 - **[meeting-prep](ops/meeting-prep)**. Briefing antes de una reunión. Stakeholders, historia, outcome deseado, objeciones, movida de apertura.
+- **[sprint-planning](ops/sprint-planning)**. Capacidad después de reuniones y on-call, secuenciar por incertidumbre, compromiso vs forecast, owners nombrados.
+
+### comms
+
+- **[status-update](comms/status-update)**. Update de estado semanal o de ciclo. Arrancar por el resultado que se movió, no por la lista de tareas.
+- **[exec-brief](comms/exec-brief)**. Brief de una página para liderazgo o el board. La apuesta, el número, el pedido.
+- **[stakeholder-update](comms/stakeholder-update)**. Update async de estado de delivery a un cliente o sponsor, más una nota de escalación para los retrasos.
+- **[incident-comms](comms/incident-comms)**. Comunicación hacia stakeholders durante un incidente. Impacto, estado, hora del próximo update, sin culpables en tiempo real.
 
 ## Voice rules
 
@@ -89,6 +101,16 @@ Cada skill es una carpeta con un `SKILL.md` que Claude Code carga bajo demanda.
 ### Otras herramientas
 
 Los templates en cada carpeta `templates/` son markdown plano. Usalos con cualquier asistente, o con ninguno.
+
+## Mantenimiento
+
+Este repo es la fuente de verdad. La variante Codex ([`operator-skills-codex`](https://github.com/federicoimparatta/operator-skills-codex)) es generada, no editada a mano.
+
+- `node scripts/lint.mjs` valida cada skill: frontmatter, secciones requeridas, paridad de templates EN/ES, voice rules, y que los links de `Related skills` resuelvan.
+- `node scripts/build-codex.mjs` escribe el layout plano de Codex en `dist/codex/`. Agregá `--check --codex-repo=<path>` para fallar ante drift contra un checkout del repo Codex.
+- `node scripts/eval.mjs` corre el LLM judge sobre `evals/<skill>/prompts.jsonl` (necesita `ANTHROPIC_API_KEY`; se saltea limpio si no está).
+
+Para publicar la variante Codex: corré el build, revisá `dist/codex/`, y copialo sobre un checkout del repo Codex. No edites el repo Codex a mano.
 
 ## Contribuir
 
