@@ -108,23 +108,23 @@ Per skill, fail the build if any check fails:
 
 Output: a per-skill pass/fail table and a non-zero exit on any failure.
 
-### D2. `evals/` (LLM judge, on-demand / scheduled, needs API key)
+### D2. `evals/` (LLM judge, run locally against the operator's CLI session)
 
 - `evals/<skill>/prompts.jsonl` — sample requests per skill (EN and ES), each with the expected artifact type.
-- `scripts/eval.mjs` — for each prompt: feed SKILL.md + the prompt to Claude (Anthropic API via native
-  `fetch`), capture the artifact, then run a judge prompt that scores the artifact against that skill's
-  own `Checklist` + voice rules (0..1 per criterion). Model IDs per the claude-api reference (current:
-  Opus 4.8 `claude-opus-4-8`, Sonnet 4.6 `claude-sonnet-4-6`); judge can run on a cheaper tier.
+- `scripts/eval.mjs` — for each prompt: feed SKILL.md + the prompt to the operator's signed-in CLI
+  (`claude -p --append-system-prompt --output-format json` by default; `EVAL_CLI=codex` uses `codex exec`),
+  capture the artifact, then run a judge prompt that scores the artifact against that skill's own
+  `Checklist` + voice rules (0..1 per criterion). No API key: it reuses the user's existing Claude or
+  Codex session, the same way these skills run. `EVAL_GEN_MODEL` / `EVAL_JUDGE_MODEL` override the model
+  per step; otherwise the session default is used.
 - Output: `evals/eval-report.md` with per-skill scores and the failing criteria.
-- API key from `ANTHROPIC_API_KEY` env; skip gracefully (warn, exit 0) if absent so the linter path
-  still works without a key.
+- Skips gracefully (warn, exit 0) if the chosen CLI is not on PATH, so the linter path is unaffected.
 
 ### D3. `.github/workflows/ci.yml`
 
-- on PR / push: run `lint.mjs` + `build-codex.mjs --check` (the latter only if a codex checkout is
-  available; otherwise just verify the generator runs and produces `dist/codex`).
-- LLM judge: separate job, triggered on a schedule (nightly) or a `run-evals` label, gated on the
-  `ANTHROPIC_API_KEY` secret.
+- on PR / push: run `lint.mjs` + `build-codex.mjs` (verify the generator runs and produces `dist/codex`).
+- The LLM judge is NOT a CI job: it needs the operator's interactive CLI session, which does not exist on
+  a CI runner. It is run by hand locally (`node scripts/eval.mjs`).
 
 ## Tooling decision
 
